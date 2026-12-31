@@ -1,6 +1,11 @@
 {
-  "updated": 1798741371710,
+  "updated": 1798742576669,
   "tunnels": [
+    {
+      "url": "https://ujpyc-2a09-bac1-5080-10--401-56.run.pinggy-free.link",
+      "started": 1798742574052,
+      "expires": 1798746114052
+    },
     {
       "url": "https://bcyss-2a09-bac5-49c6-2832--401-2b.run.pinggy-free.link",
       "started": 1798741369057,
