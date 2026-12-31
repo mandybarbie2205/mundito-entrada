@@ -1,6 +1,11 @@
 {
-  "updated": 1798751084879,
+  "updated": 1798752296573,
   "tunnels": [
+    {
+      "url": "https://ozgxw-2a09-bac1-50a0-98--5dd-3b.run.pinggy-free.link",
+      "started": 1798752293987,
+      "expires": 1798755833987
+    },
     {
       "url": "https://wrwdf-2a09-bac1-50a0-98--50b-9b.run.pinggy-free.link",
       "started": 1798751082261,
