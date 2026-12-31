@@ -1,5 +1,5 @@
 {
-  "updated": 1798755990452,
+  "updated": 1798757053105,
   "tunnels": [
     {
       "url": "https://mlfyb-104-28-198-98.run.pinggy-free.link",
@@ -10,11 +10,6 @@
       "url": "https://zampe-2a09-bac1-5080-98--401-76.run.pinggy-free.link",
       "started": 1798754778081,
       "expires": 1798758318081
-    },
-    {
-      "url": "https://hafme-2a09-bac5-4aec-3296--50a-5e.run.pinggy-free.link",
-      "started": 1798753507505,
-      "expires": 1798757047505
     }
   ]
 }
