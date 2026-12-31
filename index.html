@@ -60,6 +60,21 @@ nav{margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wra
 
   let token = null;
   try { token = localStorage.getItem('mundito_entrada_token'); } catch {}
+  try {
+    if (window.name.startsWith('mundito-entrada:')) {
+      const data = JSON.parse(window.name.slice('mundito-entrada:'.length));
+      window.name = '';
+      if (data.to === 'entrada' && Date.now() - data.time < 120000) {
+        if (validToken(data.token)) {
+          token = data.token;
+          localStorage.setItem('mundito_entrada_token', token);
+        } else if (data.leave) {
+          token = null;
+          localStorage.removeItem('mundito_entrada_token');
+        }
+      }
+    }
+  } catch {}
   if (validToken(hash.get('perfil'))) {
     token = hash.get('perfil');
     try { localStorage.setItem('mundito_entrada_token', token); } catch {}
@@ -136,14 +151,12 @@ nav{margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wra
       return;
     }
     function destination(r) {
-      let dest = chosen.url + r;
-      if (r === '/' || r.startsWith('/#')) {
-        const h = new URLSearchParams();
-        h.set('entrada', '1');
-        if (validToken(token)) h.set('perfil', token);
-        dest = chosen.url + '/#' + h.toString();
-      }
-      return dest;
+      return chosen.url + r;
+    }
+    if (route === '/') {
+      window.name = 'mundito-entrada:' + JSON.stringify({
+        to: 'juego', token: validToken(token) ? token : null, time: Date.now()
+      });
     }
     const dest = destination(route);
     enter.href = dest;
