@@ -1,15 +1,10 @@
 {
-  "updated": 1798749895139,
+  "updated": 1798749912632,
   "tunnels": [
     {
       "url": "https://tfrcw-2a09-bac1-50c0-98--50d-ab.run.pinggy-free.link",
       "started": 1798749892564,
       "expires": 1798753432564
-    },
-    {
-      "url": "https://zwoml-104-28-198-98.run.pinggy-free.link",
-      "started": 1798747852257,
-      "expires": 1798751392257
     }
   ]
 }
