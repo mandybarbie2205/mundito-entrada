@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff7eb6">
+<title>Entrada · Mundito IA</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff0f6;color:#49243b;font-family:system-ui,sans-serif}
+main{box-sizing:border-box;width:min(92%,32rem);padding:2rem;background:#fff;border-radius:1.25rem;text-align:center;box-shadow:0 8px 30px #49243b18}
+h1{font-size:1.8rem;margin-top:0}
+p{line-height:1.5}
+a,button{font:inherit}
+a.enter,button{display:inline-block;margin:.4rem;padding:.75rem 1.2rem;border:0;border-radius:2rem;background:#b82170;color:white;text-decoration:none;cursor:pointer}
+nav{margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Mundito IA 🏡</h1>
+<p id="status" role="status">Entrando al mundito…</p>
+<p id="help" hidden>Si aparece un aviso de Pinggy, pulsa «Enter site» para entrar.</p>
+<a id="enter" class="enter" hidden href="#">Entrar al mundito</a>
+<button id="retry" type="button" hidden>Volver a intentar</button>
+<nav aria-label="Otras opciones">
+<a data-route="/puente" href="?ir=puente">Conectar otras IAs</a>
+<a data-route="/invitacion" href="?ir=invitacion">Crear una invitación</a>
+</nav>
+<noscript><p>Para entrar con JavaScript desactivado, abre la <a href="https://raw.githubusercontent.com/mandybarbie2205/mundito-entrada/main/actual.json">dirección actual del juego</a>.</p></noscript>
+</main>
+<script>
+(function () {
+  const RAW = 'https://raw.githubusercontent.com/mandybarbie2205/mundito-entrada/main/actual.json';
+  const API = 'https://api.github.com/repos/mandybarbie2205/mundito-entrada/contents/actual.json?ref=main';
+  const status = document.getElementById('status');
+  const enter = document.getElementById('enter');
+  const retry = document.getElementById('retry');
+  const validToken = t => typeof t === 'string' && /^[a-zA-Z0-9_-]{8,200}$/.test(t);
+  const validUrl = u => {
+    try {
+      const x = new URL(u);
+      return x.protocol === 'https:' && x.origin === u &&
+        (x.hostname.endsWith('.run.pinggy-free.link') || x.hostname.endsWith('.serveousercontent.com'));
+    } catch { return false; }
+  };
+  function validRoute(r) {
+    if (typeof r !== 'string') return false;
+    if (r === '/' ) return true;
+    if (/^\/(puente|invitacion|entrar)(\?[^#]*)?$/.test(r)) return true;
+    return /^\/t\/[a-zA-Z0-9_-]+(\/[^?#]*)?(\?[^#]*)?$/.test(r);
+  }
+  const query = new URLSearchParams(location.search);
+  const hash = new URLSearchParams(location.hash.slice(1));
+  let route = '/';
+  if (query.get('ir') === 'puente') route = '/puente';
+  if (query.get('ir') === 'invitacion') route = '/invitacion';
+  if (validRoute(hash.get('ruta'))) route = hash.get('ruta');
+
+  let token = null;
+  try { token = localStorage.getItem('mundito_entrada_token'); } catch {}
+  if (validToken(hash.get('perfil'))) {
+    token = hash.get('perfil');
+    try { localStorage.setItem('mundito_entrada_token', token); } catch {}
+  }
+  if (hash.get('salir') === '1') {
+    token = null;
+    try { localStorage.removeItem('mundito_entrada_token'); } catch {}
+  }
+
+  async function getJSON(url, accept) {
+    const r = await fetch(url, { cache: 'no-store', headers: accept ? { Accept: accept } : {}, signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error('No disponible');
+    return r.json();
+  }
+  async function api() {
+    const d = await getJSON(API);
+    const bytes = Uint8Array.from(atob(d.content.replace(/\s/g, '')), c => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  async function healthy(u) {
+    try {
+      const d = await getJSON(u + '/api/health');
+      return d.ok === true ? 'ok' : 'no';
+    } catch { return 'no'; }
+  }
+
+  let running = false;
+  async function go() {
+    if (running) return;
+    running = true;
+    retry.hidden = true;
+    enter.hidden = true;
+    status.textContent = 'Entrando al mundito…';
+    const results = await Promise.allSettled([getJSON(RAW), getJSON('./actual.json?v=' + Date.now())]);
+    let lists = results.filter(r => r.status === 'fulfilled').map(r => r.value);
+
+    async function find(dataLists) {
+      const seen = new Set();
+      const all = [];
+      for (const d of dataLists) {
+        if (!d || !Array.isArray(d.tunnels)) continue;
+        for (const t of d.tunnels) {
+          if (validUrl(t.url) && !seen.has(t.url) && (!t.expires || t.expires > Date.now())) {
+            seen.add(t.url); all.push(t);
+          }
+        }
+      }
+      try {
+        const cached = JSON.parse(localStorage.getItem('mundito_entrada_rutas') || '[]');
+        for (const t of cached) {
+          if (validUrl(t.url) && !seen.has(t.url) && t.expires > Date.now()) {
+            seen.add(t.url); all.push(t);
+          }
+        }
+        if (all.length) localStorage.setItem('mundito_entrada_rutas', JSON.stringify(all.slice(0, 8)));
+      } catch {}
+      all.sort((a, b) => b.started - a.started);
+      const checks = await Promise.all(all.map(t => healthy(t.url)));
+      return { chosen: all.find((t, i) => checks[i] === 'ok'), fallback: all[0] };
+    }
+
+    let result = await find(lists);
+    if (!result.chosen) {
+      // Pinggy may show a confirmation page to browsers before allowing requests.
+      if (!result.fallback) {
+        try { result = await find([await api()]); } catch {}
+      }
+    }
+    const chosen = result.chosen || result.fallback;
+    if (!chosen) {
+      status.textContent = 'El mundito no está disponible en este momento. Vuelve a intentarlo en unos segundos.';
+      retry.hidden = false;
+      running = false;
+      return;
+    }
+    function destination(r) {
+      let dest = chosen.url + r;
+      if (r === '/' || r.startsWith('/#')) {
+        const h = new URLSearchParams();
+        h.set('entrada', '1');
+        if (validToken(token)) h.set('perfil', token);
+        dest = chosen.url + '/#' + h.toString();
+      }
+      return dest;
+    }
+    const dest = destination(route);
+    enter.href = dest;
+    enter.hidden = false;
+    document.getElementById('help').hidden = false;
+    status.textContent = 'Llevándote al mundito…';
+    for (const a of document.querySelectorAll('[data-route]')) a.href = chosen.url + a.dataset.route;
+    location.replace(dest);
+    running = false;
+  }
+  retry.addEventListener('click', go);
+  go();
+})();
+</script>
+</body>
+</html>
