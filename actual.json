@@ -1,5 +1,5 @@
 {
-  "updated": 1798821339001,
+  "updated": 1798822489321,
   "tunnels": [
     {
       "url": "https://vkvko-2a09-bac1-5080-a0--5de-4d.run.pinggy-free.link",
@@ -10,11 +10,6 @@
       "url": "https://tknxl-2a09-bac1-50a0-a0--19d-190.run.pinggy-free.link",
       "started": 1798820133425,
       "expires": 1798823673425
-    },
-    {
-      "url": "https://rdfko-104-28-213-239.run.pinggy-free.link",
-      "started": 1798818933203,
-      "expires": 1798822473203
     }
   ]
 }
