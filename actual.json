@@ -1,15 +1,10 @@
 {
-  "updated": 1798832764601,
+  "updated": 1798832781980,
   "tunnels": [
     {
       "url": "https://aynmi-104-28-213-239.run.pinggy-free.link",
       "started": 1798832761879,
       "expires": 1798836301879
-    },
-    {
-      "url": "https://snbvc-2a09-bac5-4b83-32b4--50d-2a.run.pinggy-free.link",
-      "started": 1798831025944,
-      "expires": 1798834565944
     }
   ]
 }
