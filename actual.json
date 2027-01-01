@@ -1,20 +1,10 @@
 {
-  "updated": 1798847529651,
+  "updated": 1798847546973,
   "tunnels": [
     {
       "url": "https://iqkfu-2a09-bac5-4b83-1032--19d-138.run.pinggy-free.link",
       "started": 1798847527038,
       "expires": 1798851067038
-    },
-    {
-      "url": "https://erbaw-2a09-bac5-4b84-1678--23d-93.run.pinggy-free.link",
-      "started": 1798846079251,
-      "expires": 1798849619251
-    },
-    {
-      "url": "https://mkdgb-104-28-245-239.run.pinggy-free.link",
-      "started": 1798844873160,
-      "expires": 1798848413160
     }
   ]
 }
