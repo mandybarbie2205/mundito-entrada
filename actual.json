@@ -1,5 +1,5 @@
 {
-  "updated": 1798780769142,
+  "updated": 1798781901788,
   "tunnels": [
     {
       "url": "https://ueknr-2a09-bac5-4aee-32a0--50b-4a.run.pinggy-free.link",
@@ -10,11 +10,6 @@
       "url": "https://kfnys-2a09-bac1-5080-98--259-15.run.pinggy-free.link",
       "started": 1798779561167,
       "expires": 1798783101167
-    },
-    {
-      "url": "https://ansev-2a09-bac5-4ae9-db9--15e-f6.run.pinggy-free.link",
-      "started": 1798778354276,
-      "expires": 1798781894276
     }
   ]
 }
