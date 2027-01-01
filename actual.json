@@ -1,6 +1,11 @@
 {
-  "updated": 1798827196853,
+  "updated": 1798828397356,
   "tunnels": [
+    {
+      "url": "https://zamqd-104-28-245-239.run.pinggy-free.link",
+      "started": 1798828396116,
+      "expires": 1798831936116
+    },
     {
       "url": "https://fenvt-2a09-bac5-4b87-2832--401-50.run.pinggy-free.link",
       "started": 1798827195740,
