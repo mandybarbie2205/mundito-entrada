@@ -1,15 +1,10 @@
 {
-  "updated": 1798839348192,
+  "updated": 1798839365565,
   "tunnels": [
     {
       "url": "https://allbf-2a09-bac1-50a0-a0--50a-65.run.pinggy-free.link",
       "started": 1798839345559,
       "expires": 1798842885559
-    },
-    {
-      "url": "https://cxmkz-2a09-bac5-4b81-2832--401-49.run.pinggy-free.link",
-      "started": 1798837822165,
-      "expires": 1798841362165
     }
   ]
 }
