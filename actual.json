@@ -1,6 +1,11 @@
 {
-  "updated": 1798802350515,
+  "updated": 1798803552164,
   "tunnels": [
+    {
+      "url": "https://kfgax-104-28-245-239.run.pinggy-free.link",
+      "started": 1798803549511,
+      "expires": 1798807089511
+    },
     {
       "url": "https://tqhey-2a09-bac5-4b80-a0--10-4e6.run.pinggy-free.link",
       "started": 1798802349367,
