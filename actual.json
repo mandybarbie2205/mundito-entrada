@@ -1,20 +1,15 @@
 {
-  "updated": 1798822540859,
+  "updated": 1798824911967,
   "tunnels": [
+    {
+      "url": "https://opmgd-2a09-bac5-4b82-3296--50a-6d.run.pinggy-free.link",
+      "started": 1798824910612,
+      "expires": 1798828450612
+    },
     {
       "url": "https://obbth-104-28-213-239.run.pinggy-free.link",
       "started": 1798822538600,
       "expires": 1798826078600
-    },
-    {
-      "url": "https://vkvko-2a09-bac1-5080-a0--5de-4d.run.pinggy-free.link",
-      "started": 1798821336442,
-      "expires": 1798824876442
-    },
-    {
-      "url": "https://tknxl-2a09-bac1-50a0-a0--19d-190.run.pinggy-free.link",
-      "started": 1798820133425,
-      "expires": 1798823673425
     }
   ]
 }
