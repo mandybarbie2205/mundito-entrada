@@ -1,15 +1,10 @@
 {
-  "updated": 1798904761444,
+  "updated": 1798904778451,
   "tunnels": [
     {
       "url": "https://omfrd-104-28-245-239.run.pinggy-free.link",
       "started": 1798904759063,
       "expires": 1798908299063
-    },
-    {
-      "url": "https://uqled-2a09-bac5-4b83-32b4--50d-3c.run.pinggy-free.link",
-      "started": 1798903372361,
-      "expires": 1798906912361
     }
   ]
 }
