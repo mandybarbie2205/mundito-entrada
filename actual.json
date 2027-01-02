@@ -1,5 +1,5 @@
 {
-  "updated": 1798875498838,
+  "updated": 1798876635814,
   "tunnels": [
     {
       "url": "https://npewb-2a09-bac1-50c0-a0--50b-f.run.pinggy-free.link",
@@ -10,11 +10,6 @@
       "url": "https://xuqop-2a09-bac5-4b83-188c--272-115.run.pinggy-free.link",
       "started": 1798874294163,
       "expires": 1798877834163
-    },
-    {
-      "url": "https://aawyd-2a09-bac5-4b83-3296--50a-1f.run.pinggy-free.link",
-      "started": 1798873086978,
-      "expires": 1798876626978
     }
   ]
 }
