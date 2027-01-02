@@ -1,5 +1,5 @@
 {
-  "updated": 1798856449536,
+  "updated": 1798857566877,
   "tunnels": [
     {
       "url": "https://fmscp-2a09-bac5-4b86-3296--50a-59.run.pinggy-free.link",
@@ -10,11 +10,6 @@
       "url": "https://arpey-104-28-213-239.run.pinggy-free.link",
       "started": 1798855234129,
       "expires": 1798858774129
-    },
-    {
-      "url": "https://pnyup-2a09-bac5-4b85-3ae6--5de-60.run.pinggy-free.link",
-      "started": 1798854025329,
-      "expires": 1798857565329
     }
   ]
 }
