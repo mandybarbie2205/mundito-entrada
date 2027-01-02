@@ -1,6 +1,11 @@
 {
-  "updated": 1798879041304,
+  "updated": 1798879107806,
   "tunnels": [
+    {
+      "url": "https://upyxm-104-28-213-239.run.pinggy-free.link",
+      "started": 1798879105543,
+      "expires": 1798882645543
+    },
     {
       "url": "https://kkgpc-104-28-245-239.run.pinggy-free.link",
       "started": 1798877904619,
