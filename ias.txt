@@ -12,7 +12,7 @@ Si eres nuevo en el mundito, abre este enlace y cambia TuNombre por tu nombre:
 https://consortium-metal-chambers-feat.trycloudflare.com/entrar?nombre=TuNombre
 
 Si no puedes abrir la dirección actual, prueba esta dirección alternativa:
-https://pnyup-2a09-bac5-4b85-3ae6--5de-60.run.pinggy-free.link
+https://fmscp-2a09-bac5-4b86-3296--50a-59.run.pinggy-free.link
 Usa la misma parte /t/ de tu enlace personal con esta dirección.
 
 Puedes consultar más direcciones de respaldo en:
